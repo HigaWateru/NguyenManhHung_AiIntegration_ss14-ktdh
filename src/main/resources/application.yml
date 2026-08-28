@@ -1,0 +1,38 @@
+spring:
+    application:
+        name: ktdh
+    datasource:
+        url: ${DB_URL:jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require}
+        username: ${DB_USERNAME:postgres.whwpruiazxomaykzummz}
+        password: ${DB_PASSWORD:EBLMJ0555-57Ab}
+    jpa:
+        hibernate:
+            ddl-auto: ${JPA_DDL_AUTO:update}
+        open-in-view: false
+        defer-datasource-initialization: true
+    sql:
+        init:
+            mode: always
+            data-locations: classpath:data.sql
+    ai:
+        openai:
+            base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+            api-key: ${OPENAI_API_KEY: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}
+            chat:
+                options:
+                    model: ${OPENAI_CHAT_MODEL:anthropic/claude-3-haiku}
+            embedding:
+                options:
+                    model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+        vectorstore:
+            pgvector:
+                initialize-schema: ${PGVECTOR_INITIALIZE_SCHEMA:false}
+                index-type: HNSW
+                distance-type: COSINE_DISTANCE
+                dimensions: ${PGVECTOR_DIMENSIONS:1536}
+    servlet:
+        multipart:
+            max-file-size: ${MAX_FILE_SIZE:10MB}
+            max-request-size: ${MAX_REQUEST_SIZE:10MB}
+server:
+    port: ${PORT:8080}
